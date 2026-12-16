@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fiado_Exige_Cliente</fullName>
+    <active>true</active>
+    <description>Impede vendas fiadas sem um cliente cadastrado.</description>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Forma_Pagamento__c, &quot;Fiado&quot;),
+    ISBLANK(Cliente__c)
+)</errorConditionFormula>
+    <errorDisplayField>Cliente__c</errorDisplayField>
+    <errorMessage>Fiado só para clientes cadastrados</errorMessage>
+</ValidationRule>

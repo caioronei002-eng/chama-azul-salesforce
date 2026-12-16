@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Data_Entrega_Valida</fullName>
+    <active>true</active>
+    <description>Impede a criação de pedidos com data de entrega anterior à data atual.</description>
+    <errorConditionFormula>AND(
+    ISNEW(),
+    NOT(ISBLANK(Data_Entrega__c)),
+    Data_Entrega__c &lt; TODAY()
+)</errorConditionFormula>
+    <errorDisplayField>Data_Entrega__c</errorDisplayField>
+    <errorMessage>A data de entrega não pode ser anterior à data atual.</errorMessage>
+</ValidationRule>
