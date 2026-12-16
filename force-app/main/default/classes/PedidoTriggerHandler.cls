@@ -26,7 +26,9 @@ public with sharing class PedidoTriggerHandler {
 
         recalcularClientes(clientesAfetados);
 
-        // R7 - Criar tarefas de cobranca.
+        if (operacao == System.TriggerOperation.AFTER_UPDATE) {
+    criarTarefasCobranca(novosPedidos, pedidosAnteriores);
+}
     }
 
     private static void recalcularClientes(Set<Id> clientesAfetados) {
@@ -98,6 +100,41 @@ public with sharing class PedidoTriggerHandler {
                 (Decimal) resultado.get('saldo');
         }
 
+        
         update contas.values();
     }
+
+    private static void criarTarefasCobranca(
+        List<Pedido__c> novosPedidos,
+        Map<Id, Pedido__c> pedidosAnteriores
+    ) {
+        List<Task> tarefas = new List<Task>();
+
+        for (Pedido__c pedido : novosPedidos) {
+
+            Pedido__c anterior = pedidosAnteriores.get(pedido.Id);
+
+            if (
+                anterior.Status__c != 'Entregue' &&
+                pedido.Status__c == 'Entregue' &&
+                pedido.Pago__c == false
+            ) {
+                tarefas.add(new Task(
+                    Subject = 'Cobrar pagamento do pedido ' + pedido.Name,
+                    WhatId = pedido.Id,
+                    OwnerId = pedido.Entregador__c != null
+                        ? pedido.Entregador__c
+                        : pedido.OwnerId,
+                    ActivityDate = Date.today().addDays(3),
+                    Status = 'Not Started',
+                    Priority = 'Normal'
+                ));
+            }
+        }
+
+        if (!tarefas.isEmpty()) {
+            insert tarefas;
+        }
+    }
 }
+
