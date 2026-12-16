@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valor_total__c</fullName>
+    <description>Calcula o valor total do pedido, incluindo a taxa de entrega.</description>
+    <formula>(Quantidade__c * Preco_Unitario__c) + Taxa_de_entrega__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Valor calculado automaticamente pelo sistema.</inlineHelpText>
+    <label>Valor total</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>
