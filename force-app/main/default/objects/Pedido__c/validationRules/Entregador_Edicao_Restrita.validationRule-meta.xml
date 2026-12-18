@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Entregador_Edicao_Restrita</fullName>
+    <active>true</active>
+    <description>Impede que entregadores alterem dados comerciais dos pedidos.</description>
+    <errorConditionFormula>AND(
+    $Permission.Restringir_Edicao_Entregador,
+    OR(
+        ISNEW(),
+        ISCHANGED(Cliente__c),
+        ISCHANGED(Produto__c),
+        ISCHANGED(Quantidade__c),
+        ISCHANGED(Preco_Unitario__c),
+        ISCHANGED(Forma_Pagamento__c),
+        ISCHANGED(Bairro__c),
+        ISCHANGED(Data_Entrega__c),
+        ISCHANGED(Entregador__c),
+        ISCHANGED(OwnerId)
+    )
+)</errorConditionFormula>
+    <errorMessage>O entregador pode alterar apenas o status e a confirmação de pagamento de pedidos existentes.</errorMessage>
+</ValidationRule>

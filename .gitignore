@@ -46,3 +46,11 @@ $RECYCLE.BIN/
 **/.venv/
 **/venv/
 .env.*
+# Salesforce Bulk API - resultados de importacao
+/*-failed-records.csv
+/*-success-records.csv
+/*-unprocessed-records.csv
+
+# Dados com IDs especificos da organizacao
+/data/pedidos.csv
+/data/pedidos_corrigidos.csv
