@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Campos_Obrigatorios_Pedido</fullName>
+    <active>true</active>
+    <description
+  >Garante o preenchimento dos campos essenciais do pedido.</description>
+    <errorConditionFormula>OR(
+        ISBLANK(TEXT(Produto__c)),
+        ISBLANK(TEXT(Bairro__c)),
+        ISBLANK(TEXT(Forma_Pagamento__c))
+    )</errorConditionFormula>
+    <errorMessage
+  >Preencha Produto, Bairro e Forma de pagamento antes de salvar o pedido.</errorMessage>
+</ValidationRule>

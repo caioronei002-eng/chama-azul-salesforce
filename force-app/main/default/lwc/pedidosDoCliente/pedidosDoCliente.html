@@ -1,77 +1,82 @@
 <template>
-    <lightning-card
-        title="Pedidos do cliente"
-        icon-name="standard:orders">
+  <lightning-card title="Pedidos do cliente" icon-name="standard:orders">
+    <lightning-button
+      slot="actions"
+      label="Atualizar dados"
+      icon-name="utility:refresh"
+      onclick={atualizarDados}
+      disabled={atualizando}
+    >
+    </lightning-button>
 
-        <div class="slds-p-around_medium">
+    <template lwc:if={atualizando}>
+      <p class="slds-p-around_small" role="status">Atualizando dados...</p>
+    </template>
 
-            <template lwc:if={possuiErro}>
-                <p class="slds-text-color_error" role="alert">
-                    Não foi possível carregar os pedidos do cliente.
-                </p>
-            </template>
+    <template lwc:if={erroAtualizacao}>
+      <p class="slds-text-color_error slds-p-around_small" role="alert">
+        Não foi possível atualizar os dados. Tente novamente.
+      </p>
+    </template>
 
-            <template lwc:elseif={carregando}>
-                <div class="slds-is-relative slds-p-around_x-large">
-                    <lightning-spinner
-                        alternative-text="Carregando pedidos"
-                        size="small">
-                    </lightning-spinner>
-                </div>
-            </template>
+    <div class="slds-p-around_medium">
+      <template lwc:if={possuiErro}>
+        <p class="slds-text-color_error" role="alert">
+          Não foi possível carregar os pedidos do cliente.
+        </p>
+      </template>
 
-            <template lwc:else>
-
-                <div class="slds-grid slds-wrap slds-gutters
-                            slds-m-bottom_medium">
-
-                    <div class="slds-col slds-size_1-of-2">
-                        <div class="slds-box">
-                            <p>Total de pedidos</p>
-                            <p class="slds-text-heading_large">
-                                {totalPedidos}
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="slds-col slds-size_1-of-2">
-                        <div class="slds-box">
-                            <p>Saldo do fiado</p>
-                            <p class="slds-text-heading_large">
-                                <lightning-formatted-number
-                                    value={saldoFiado}
-                                    format-style="currency"
-                                    currency-code="BRL">
-                                </lightning-formatted-number>
-                            </p>
-                        </div>
-                    </div>
-
-                </div>
-
-                <h2 class="slds-text-heading_small
-                           slds-m-bottom_small">
-                    Últimos pedidos
-                </h2>
-
-                <template lwc:if={possuiPedidos}>
-                    <lightning-datatable
-                        key-field="Id"
-                        data={listaPedidos}
-                        columns={colunas}
-                        hide-checkbox-column>
-                    </lightning-datatable>
-                </template>
-
-                <template lwc:else>
-                    <p class="slds-text-align_center
-                              slds-p-around_medium">
-                        Nenhum pedido encontrado para este cliente.
-                    </p>
-                </template>
-
-            </template>
-
+      <template lwc:elseif={carregando}>
+        <div class="slds-is-relative slds-p-around_x-large">
+          <lightning-spinner alternative-text="Carregando pedidos" size="small">
+          </lightning-spinner>
         </div>
-    </lightning-card>
+      </template>
+
+      <template lwc:else>
+        <div class="slds-grid slds-wrap slds-gutters slds-m-bottom_medium">
+          <div class="slds-col slds-size_1-of-2">
+            <div class="slds-box">
+              <p>Total de pedidos</p>
+              <p class="slds-text-heading_large">{totalPedidos}</p>
+            </div>
+          </div>
+
+          <div class="slds-col slds-size_1-of-2">
+            <div class="slds-box">
+              <p>Saldo do fiado</p>
+              <p class="slds-text-heading_large">
+                <lightning-formatted-number
+                  value={saldoFiado}
+                  format-style="currency"
+                  currency-code="BRL"
+                >
+                </lightning-formatted-number>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="slds-text-heading_small slds-m-bottom_small">
+          Últimos pedidos
+        </h2>
+
+        <template lwc:if={possuiPedidos}>
+          <lightning-datatable
+            key-field="Id"
+            data={listaPedidos}
+            columns={colunas}
+            hide-checkbox-column
+          >
+          </lightning-datatable>
+        </template>
+
+        <template lwc:else>
+          <p class="slds-text-align_center slds-p-around_medium">
+            Nenhum pedido encontrado para este cliente.
+          </p>
+        </template>
+      </template>
+    </div>
+  </lightning-card>
 </template>

@@ -15,20 +15,21 @@ conhecimentos em Salesforce Administration e Development.
 
 ## 📊 Resultados
 
-| Indicador | Resultado |
-|---|---|
-| Requisitos obrigatórios | 12/12 |
-| Requisito opcional | Implementado |
-| Testes Apex aprovados | 14/14 |
-| Cobertura das classes e trigger testados | 100% |
-| Clientes demonstrativos | 30 |
-| Pedidos demonstrativos | 100 |
-| Relatórios gerenciais | 4 |
-| Dashboard | 1 |
-| Permission Sets | 2 |
+| Indicador                                | Resultado    |
+| ---------------------------------------- | ------------ |
+| Requisitos obrigatórios                  | 12/12        |
+| Requisito opcional                       | Implementado |
+| Testes Apex aprovados                    | 14/14        |
+| Cobertura das classes e trigger testados | 100%         |
+| Clientes demonstrativos                  | 30           |
+| Pedidos demonstrativos                   | 100          |
+| Relatórios gerenciais                    | 4            |
+| Dashboard                                | 1            |
+| Permission Sets                          | 2            |
 
 Resultados validados em uma Salesforce Developer Edition
 em 18/12/2026.
+
 ## 📸 Demonstração do sistema
 
 ### Painel do Dono
@@ -120,12 +121,12 @@ Objeto personalizado `Pedido__c` com:
 Cálculo automático da taxa de entrega conforme
 o bairro informado no pedido.
 
-| Bairro | Taxa |
-|---|---:|
-| Nilópolis | R$ 0,00 |
-| Mesquita | R$ 5,00 |
-| Belford Roxo | R$ 8,00 |
-| Outro | R$ 10,00 |
+| Bairro       |     Taxa |
+| ------------ | -------: |
+| Nilópolis    |  R$ 0,00 |
+| Mesquita     |  R$ 5,00 |
+| Belford Roxo |  R$ 8,00 |
+| Outro        | R$ 10,00 |
 
 O valor total do pedido é calculado por um campo fórmula:
 
@@ -398,3 +399,21 @@ e demonstração de competências técnicas.
 
 Os clientes, pedidos e valores utilizados
 são dados fictícios.
+
+## Revisao final
+
+- Atualizacao dos indicadores e pedidos do LWC com refreshApex.
+- Cinco testes unitarios Jest aprovados.
+- Relatorio Pedidos por bairro renomeado.
+- Produto, Bairro e Forma de pagamento obrigatorios.
+- Pesquisa habilitada no objeto Pedido.
+- Indicadores da Conta somente leitura no layout.
+- Codigo Apex formatado com Prettier.
+- Deploy validado com testes Apex.
+
+### Executar testes do LWC
+
+    npm ci
+    npm run test:unit
+
+No Windows PowerShell, utilize npm.cmd caso npm.ps1 esteja bloqueado.
